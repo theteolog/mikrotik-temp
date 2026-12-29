@@ -1,0 +1,11 @@
+services:
+  mikrotik-temp:
+    build: .
+    container_name: mikrotik-temp-api
+    ports:
+      - "5000:5000"
+    environment:
+      - ROUTER_IP=192.168.1.1
+      - SNMP_COMMUNITY=public
+      - SNMP_PORT=161
+    restart: unless-stopped
